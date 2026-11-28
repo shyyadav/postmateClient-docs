@@ -170,6 +170,7 @@ export default defineConfig({
             { text: 'gRPC Testing', link: '/core-concepts/grpc' },
             { text: 'Environments & Variables', link: '/core-concepts/environments' },
             { text: 'Collections & Folders', link: '/core-concepts/collections' },
+            { text: 'Git Sync & Team Collaboration', link: '/core-concepts/team-collaboration' },
             { text: 'Headers', link: '/core-concepts/headers' },
            
           ]

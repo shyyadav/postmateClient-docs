@@ -113,6 +113,14 @@ No — and no API client can. Anyone who can send requests from your machine can
 
 Keychain values are per-machine and never sync. After cloning a repo or importing an environment, saved secrets show as unfilled — enter the value once and it lands in that machine's keychain. In CI there is no keychain at all — supply values via `POSTMATE_SECRET_<NAME>` env vars or `--secret` flags instead.
 
+### Can two projects use the same secret name?
+
+They can, but they will share the value. The keychain stores a secret under its environment name and variable name, with no project name, so a `QA` environment with an `apiKey` variable in two different projects points to one keychain entry. Use project-specific names such as `school-apiKey` and `shop-apiKey` to keep them separate.
+
+### Can I commit my environments to Git?
+
+Yes, that is what secret variables are for. See [Git Sync & Team Collaboration](/core-concepts/team-collaboration) for the full setup.
+
 ### Do secret variables work with data tables?
 
 Data table cells stay plain (they're CSV files on disk). Reference a secret env variable from your requests instead — e.g. keep `apiToken` in the environment, not in a CSV column.

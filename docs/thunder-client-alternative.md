@@ -151,7 +151,8 @@ const compareMode = ref('single')
 | Postman script import | Converted automatically | Manual conversion required |
 | Import from Thunder Client | One click, reads Thunder's local folder | — |
 | CLI, locally and in CI/CD | Free | Paid plans only |
-| Sharing across devices or teammates | Yes | Paid plans only |
+| [Git sync / team collaboration](/core-concepts/team-collaboration) | Free | Starter plan and up |
+| Secret values kept out of Git | [OS keychain](/security/secret-variables), free | Encrypted environments, Enterprise only |
 | GraphQL | Yes | Yes |
 | WebSocket testing | Yes | Paid plans only |
 | mTLS / client certificates | Yes | Yes |
