@@ -301,7 +301,8 @@ A side-by-side with the two API clients VS Code developers most often consider.
 | Works without login | ✅ Always | ❌ Required | ⚠️ Paid licence needed for most features |
 | Zero telemetry | ✅ None | ❌ Yes | ⚠️ Anonymised, can be disabled |
 | Cursor, Windsurf, VSCodium | ✅ Free | ⚠️ Sign-in required | 💰 Paid tier |
-| Git-friendly local storage | ✅ Local files | ⚠️ Cloud default | 💰 Git-Sync is paid |
+| Git sync / team collaboration | ✅ [Free, your own repo](/core-concepts/team-collaboration) | ⚠️ Cloud workspaces | 💰 Git Sync is paid |
+| Secret values kept out of Git | ✅ [OS keychain, free](/security/secret-variables) | — | 💰 Enterprise only |
 | Corporate proxy & mTLS | ✅ [Built-in](/security/corporate-proxy) | ✅ | ✅ |
 | Plain-English assertions (no code) | ✅ [Built-in](/testing/tests-assertions) | ❌ Script only | ✅ Built-in |
 | Scripting API | ✅ [`pm` assertions, chai `expect`](/testing/pm-library) | ✅ Native `pm` | ❌ Own `tc` syntax, paid only |

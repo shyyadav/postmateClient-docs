@@ -3,3 +3,9 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 .DS_Store
 *.local
+
+# Postmate: machine-specific files (collections and environments stay shareable)
+.postmate/postmate-history.json
+.postmate/postmate.log
+.postmate/reports/
+.postmate/certificates.json

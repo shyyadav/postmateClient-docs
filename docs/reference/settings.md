@@ -51,13 +51,14 @@ Sorts requests alphabetically inside each collection or folder, instead of showi
 
 ### Use Workspace As Project Dir
 
-Stores Postmate data (collections, environments, data tables) in the current workspace folder instead of the default VS Code `globalStorage` location. Enable this when you want your API collections versioned alongside your project in Git.
+Stores Postmate data (collections, environments, data tables) in a `.postmate/` folder in the current workspace instead of the default VS Code `globalStorage` location. Enable this to version your API collections alongside your project and share them with your team through Git.
 
 - **Default:** `false` (off)
+- **Recommended scope:** Workspace, so the setting is saved in `.vscode/settings.json` and applies to this project only
 
-::: warning Heads-up
-Changing this setting switches where Postmate reads and writes its data. Existing collections in the other location are not moved automatically.
-:::
+When you turn it on, Postmate offers to copy your existing data into the workspace, adds machine-specific files (history, log, reports, `certificates.json`) to `.gitignore`, and asks you to reload the window.
+
+[Git Sync & Team Collaboration guide →](/core-concepts/team-collaboration)
 
 ### MCP: Enabled
 
