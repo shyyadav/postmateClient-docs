@@ -34,7 +34,7 @@ head:
 
 # Data Tagging in Postmate Client (Filter CSV Rows per Request)
 
-Data tagging lets you filter which rows of a data table are available to a specific request in Postmate Client. Add a `_dtag` column to your CSV, tag rows with one or more labels, and select tags in the request's **Settings** tab — only matching rows will appear in the **Select Data** dropdown.
+Data tagging lets you filter which rows of a data table are available to a specific request in Postmate Client. Add a `_dtag` column to your CSV, tag rows with one or more labels, and select tags in the request's **Settings** tab — only matching rows will appear in the **Data row** list.
 
 This is a feature **no other API testing tool offers**. Postman, Thunder Client, Insomnia, and Bruno all force you to use the entire data file or none of it. Postmate Client is the first VS Code Postman alternative that takes test data management seriously enough to give you per-request row filtering — built directly into the request UI.
 
@@ -56,7 +56,7 @@ Tagging is **optional**. If you don't add a `_dtag` column, every row stays avai
 
 Without tagging, large data tables become unusable in practice:
 
-- The **Select Data** dropdown fills up with hundreds of rows, most irrelevant to the current request
+- The **Data row** list fills up with hundreds of rows, most irrelevant to the current request
 - Filtering by typing only helps if you remember exact values
 - Splitting the data into multiple CSV files duplicates shared columns (env, credentials, base IDs) and creates a maintenance burden
 
@@ -117,13 +117,13 @@ Once your data table has a `_dtag` column with tagged rows:
 
 <img src="/request-data-tags-settings.png" alt="Selecting data tags on an API request in Postmate Client — Settings tab showing Selected Tags, Available tags, and filtered data dropdown" width="100%" style="border-radius:8px;border:1px solid rgba(255,255,255,0.08);margin:1rem 0" />
 
-The **Select Data** dropdown at the bottom of the request panel updates immediately. Only rows whose `_dtag` matches a selected tag will appear.
+The **Data row** list at the bottom of the request panel updates immediately. Only rows whose `_dtag` matches a selected tag will appear.
 
 ## How Tag Filtering Works
 
 The filtering rules are simple and predictable:
 
-| Tags selected on the request | Which rows appear in Select Data |
+| Tags selected on the request | Which rows appear in the Data row list |
 |---|---|
 | **No tags selected** | All rows in the data table (tagged and untagged) |
 | **One tag selected** | Only rows tagged with that tag |
@@ -131,7 +131,7 @@ The filtering rules are simple and predictable:
 
 **Important — untagged rows when any tag is selected:**
 
-When *any* tag is selected on a request, **untagged rows are excluded** from the Select Data dropdown.
+When *any* tag is selected on a request, **untagged rows are excluded** from the Data row list.
 
 This is the rule worth memorising. If you tag some of your rows and forget to tag others, the untagged rows will silently disappear from any request that has a tag selected. If a row "goes missing" from your dropdown, the first thing to check is whether the row has a `_dtag` value and whether that value matches a tag selected on the request.
 
@@ -152,7 +152,7 @@ kiku,colorado,aaa@b.com,3533,
 ```
 
 **Scenario 1 — request has no tags selected:**
-All four rows appear in Select Data.
+All four rows appear in the Data row list.
 
 **Scenario 2 — request has `account` selected:**
 Only **Lad** appears. `shyam` and `kiku` are excluded because they have no `_dtag`. `tiku` is excluded because none of its tags (`qa`, `good`, `group`) match `account`.
@@ -178,7 +178,7 @@ For requests in the same collection that have no tags selected, the runner uses 
 - **Document your tags** — add a short comment in the team's README listing what each tag means. CSV files do not support comments, so the convention has to live elsewhere.
 - **Tags are case-insensitive** — but consistent casing in the file still helps human readers. Pick lowercase or PascalCase and stay with it.
 - **Use spaces, not commas** — commas are CSV separators. If you accidentally separate tags with commas, they will become separate CSV columns and break the table.
-- **Test the filter** — after tagging, open the request, select a tag, and verify the Select Data dropdown shows what you expect. Misspelled tags are a common source of "where did my row go?" confusion.
+- **Test the filter** — after tagging, open the request, select a tag, and verify the Data row list shows what you expect. Misspelled tags are a common source of "where did my row go?" confusion.
 
 ## Frequently Asked Questions
 
@@ -192,7 +192,7 @@ No. Data tagging is an optional layer on top of [Data Tables](/data-driven/data-
 Separate the tags with a single space inside the `_dtag` cell. For example: `qa good group` applies three tags to the row.
 
 **What happens to untagged rows when a tag is selected on a request?**
-Untagged rows are **excluded** from the Select Data dropdown whenever any tag is selected on the request. This is the most common surprise; see [How Tag Filtering Works](#how-tag-filtering-works).
+Untagged rows are **excluded** from the Data row list whenever any tag is selected on the request. This is the most common surprise; see [How Tag Filtering Works](#how-tag-filtering-works).
 
 **Are tags case-sensitive?**
 No. `Account` and `account` are treated as the same tag.

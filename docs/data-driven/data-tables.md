@@ -1,14 +1,14 @@
 ---
 canonical: https://www.postmateclient.com/data-driven/data-tables
 title: Data Tables in VS Code | Postmate Client (Data-Driven API Testing)
-description: Run data-driven API testing in VS Code with Postmate Client. Create CSV data tables, attach them to environments, and parameterise requests — privacy-first, no cloud sync, no login.
+description: Run data-driven API testing in VS Code with Postmate Client. Create CSV data tables, pick one per request or attach it to an environment, and parameterise requests — privacy-first, no login.
 ---
 
 # Data Tables in Postmate Client (Data-Driven API Testing in VS Code)
 
 Run **data-driven API testing in Visual Studio Code** using Postmate Client. Data Tables let you parameterise API requests with CSV datasets, so you can test multiple scenarios with different inputs — without editing the request between runs.
 
-Postmate Client is a privacy-first **Postman alternative** that keeps all your test data local. Data tables are plain `.csv` files stored on your machine, scoped per environment, and never synced to any cloud.
+Postmate Client is a privacy-first **Postman alternative** that keeps all your test data local. Data tables are plain `.csv` files stored on your machine — attach one to an environment as its default, or pick any table right in the request panel — and they are never synced to any cloud.
 
 This makes Postmate Client ideal for **data-driven API testing in VS Code** — similar to Postman's Collection Runner with CSV data, but fully local, free, and login-free.
 
@@ -134,7 +134,7 @@ produces this request body:
 
 ## How to Attach a Data Table to an Environment
 
-Creating a table is step one. To use it in requests, attach it to an environment.
+Attaching a table makes it the environment's **default data table**: every request uses it automatically whenever that environment is active. Attaching is optional — you can also [pick any table in the request panel](#pick-a-data-table-in-the-request-panel).
 
 **Steps:**
 
@@ -149,14 +149,37 @@ A new `dataTableName` entry appears in the environment, recording the attachment
 
 Once attached:
 
-- The table is linked to that environment until you detach it
-- Switching environments automatically switches the active data table
+- The table is that environment's default until you detach it
+- Switching environments automatically switches to the new environment's default table
 - The attachment persists across VS Code sessions
 - No need to re-select the table every time you send a request
 
 ## How to Detach a Data Table
 
 To remove the link between a data table and an environment, **delete the `dataTableName` entry** from the environment editor and save. The table itself is not deleted — only the link is removed. The CSV file stays on disk and is still available to attach to any other environment.
+
+## Pick a Data Table in the Request Panel
+
+At the bottom of the request panel, the **Data table** menu sits next to the **Data row** field. Use it to switch tables without touching your environments. The menu only chooses which table your requests use — to view or edit a table, open its CSV file from the **Env** tab in the sidebar.
+
+<img src="/request-panel-data-table-menu.png" alt="Data table menu open in the Postmate Client request panel — Env default, No data table and every CSV data table listed, with a selected Data row next to it" width="100%" style="border-radius:8px;border:1px solid rgba(255,255,255,0.08);margin:1rem 0" />
+
+| Option | What it does |
+|---|---|
+| **Env default (*table*)** | Uses the table attached to the active environment. Shows **Env default (none)** if the environment has no table attached. |
+| **No data table** | Sends requests without data rows. |
+| *Any table name* | Uses that table, whether or not it is attached to an environment. |
+
+How the selection behaves:
+
+- **One selection for every request panel** — pick a table in one panel and all open request panels switch to it.
+- **Remembered across restarts** — your pick stays until you change it.
+- **Changing the environment resets it** — switching environments goes back to that environment's default table.
+- **The Data row is cleared when the table changes**, so a row from another table is never sent.
+- **Rename and delete are handled** — renaming the selected table keeps it selected; deleting it switches back to the environment's default.
+- The list updates automatically when you create, import, clone, rename, or delete a table.
+
+Long table names are shortened with "…" — hover over an option to see the full name.
 
 ## Environment-Scoped Data Tables
 
@@ -166,7 +189,7 @@ Unlike most API tools, Postmate Client makes data tables **environment-scoped**.
 - **Staging** can use `staging-customers.csv` with realistic but anonymised data
 - **Production** can use `prod-readonly.csv` with non-destructive scenarios
 
-When you switch environments using the **Env** dropdown in the request panel, the active data table switches automatically. No reconfiguration, no risk of accidentally running staging data against production.
+When you switch environments using the **Env** dropdown in the request panel, the active data table switches to that environment's default automatically — even if you had picked a different table. No reconfiguration, no risk of accidentally running staging data against production.
 
 This is ideal for:
 
@@ -177,7 +200,7 @@ This is ideal for:
 
 ## Using Data Tables in API Requests
 
-Once a data table is attached to the active environment, reference any column using standard variable syntax — exactly like an environment variable:
+Once a data table is active — attached to the current environment, or picked in the request panel's **Data table** menu — reference any column using standard variable syntax, exactly like an environment variable:
 
 ```http
 POST {{baseUrl}}/auth/login
@@ -192,8 +215,9 @@ Content-Type: application/json
 **To run a request with a specific row:**
 
 1. Select the environment in the **Env** dropdown.
-2. At the bottom of the request panel, pick a row from the **Select Data** dropdown.
-3. Click **Send**.
+2. At the bottom of the request panel, leave the **Data table** menu on **Env default**, or pick another table.
+3. Pick a row in the **Data row** field — start typing to filter rows by any value.
+4. Click **Send**.
 
 Postmate Client substitutes the row's values into every <span v-pre>`{{variable}}`</span> reference at send time. Change the row, click Send again — you have just run the same request against different inputs without touching the request configuration.
 
@@ -201,7 +225,7 @@ This is the [3-second workflow](/getting-started/three-second-workflow): pick en
 
 ## Filtering Rows with Data Tagging
 
-For large data tables — hundreds or thousands of rows — you can filter which rows appear in a request's **Select Data** dropdown using **data tagging**.
+For large data tables — hundreds or thousands of rows — you can filter which rows appear in a request's **Data row** list using **data tagging**.
 
 Add a `_dtag` column to your CSV, tag rows with one or more space-separated tags, and select tags in the request's **Settings** tab. Only rows that match a selected tag will be available to that request — perfect for keeping account-related rows scoped to account requests, payment rows scoped to payment requests, and so on.
 
@@ -209,7 +233,7 @@ Add a `_dtag` column to your CSV, tag rows with one or more space-separated tags
 
 ## Run All Rows with Collection Runner
 
-For data-driven test automation, use the **Collection Runner** to execute API tests across every row in the attached data table automatically.
+For data-driven test automation, use the **Collection Runner** to execute API tests across every row in a data table automatically.
 
 - Iterates through each row in order
 - Runs the full request flow for each row (including pre-request scripts and post-request tests)
@@ -243,8 +267,9 @@ The table is immediately available to attach to any environment.
 ## Key Behaviours
 
 - **Unlimited tables** — create as many tables as your project needs, with no row or column limits.
-- **Environment-scoped** — each table is attached to one environment at a time; switching environments switches the active table.
-- **Persistent attachments** — once a table is linked to an environment, it stays linked across sessions.
+- **Environment defaults** — attach a table to an environment to make it that environment's default; switching environments switches to its default table.
+- **Pick any table per session** — the request panel's **Data table** menu switches tables without changing your environments, for every open request panel.
+- **Persistent** — attachments and your Data table pick are both remembered across sessions.
 - **Native CSV format** — tables are plain `.csv` files you can edit in VS Code, share via Git, and process with any external tool.
 - **Works anywhere variables work** — reference <span v-pre>`{{columnName}}`</span> in URLs, headers, request bodies, auth tokens, and test scripts.
 - **Local-only** — data tables never leave your machine. No cloud sync, no telemetry.
@@ -267,6 +292,12 @@ Standard CSV files. There is no proprietary format — data tables are `.csv` fi
 **Where are data tables stored?**
 On your local machine, inside Postmate Client's data folder (under your VS Code user storage). Nothing is synced to any cloud or external service.
 
+**Do I have to attach a data table to an environment to use it?**
+No. Pick any table in the request panel's **Data table** menu. Attaching only makes a table the environment's default, so you don't have to pick it each time.
+
+**Does picking a table in one request panel change the others?**
+Yes. There is one Data table selection for every request panel, and it is remembered across restarts. Changing the environment switches back to that environment's default table.
+
 **Can I attach the same data table to multiple environments?**
 Yes. Attach the same CSV to Dev, Staging, and Prod if you want them to share the same test inputs. Or attach different tables for environment-specific data.
 
@@ -283,7 +314,7 @@ Yes. Standard CSV quoting rules apply — wrap any value containing a comma, quo
 Wrap it in double quotes in the CSV. Unquoted `78701` is sent as the number `78701`; quoted `"78701"` is sent as the string `"78701"`. Quoted values containing commas are sent as arrays. See [Data Types in CSV Values](#data-types-in-csv-values-numbers-strings-and-arrays).
 
 **Is data-driven testing in Postmate Client free?**
-Yes. Every data-driven testing feature — unlimited data tables, environment scoping, Collection Runner, tagging — is free forever. No paid tiers.
+Yes. Every data-driven testing feature — unlimited data tables, environment defaults, the Data table menu, Collection Runner, tagging — is free forever. No paid tiers.
 
 ## Why Use Data Tables in Postmate Client?
 

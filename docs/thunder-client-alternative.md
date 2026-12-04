@@ -237,7 +237,7 @@ const compareMode = ref('single')
       <p class="tca-feature-aside">Unlimited rows.</p>
       <a class="tca-link" href="/data-driven/data-tables">Read the docs →</a>
     </div>
-    <div class="tca-feature-media"><img src="/data-table-create-and-list.png" alt="Selecting a CSV data table from the request panel" loading="lazy"></div>
+    <div class="tca-feature-media"><img src="/request-panel-data-table-menu.png" alt="Picking a CSV data table and a data row straight from the Postmate Client request panel" loading="lazy"></div>
   </article>
 
   <article class="tca-feature">

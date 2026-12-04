@@ -161,11 +161,16 @@ pm.test('Verify schoolName is correct', () => {
 
 ---
 
-## Select Data
+## Data Table and Data Row
 
-At the bottom of the request panel, the **Select Data** field lets you pick a row from the data table attached to the active environment. Start typing to filter rows by any column value — matching rows appear instantly.
+At the bottom of the request panel, two fields sit side by side:
+
+- **Data table** — which data table to use. **Env default** uses the table attached to the active environment; you can also pick any other table, or **No data table**. The choice applies to every open request panel and resets to the environment's default when you change environments.
+- **Data row** — pick a row from that table. Start typing to filter rows by any column value — matching rows appear instantly. The column names are shown next to the label.
 
 Select a row and its values are injected as variables into the request at send time. Combined with the Env dropdown, this gives you the [3-second workflow](/getting-started/three-second-workflow): pick environment, pick data row, click Send.
+
+See [Data Tables](/data-driven/data-tables#pick-a-data-table-in-the-request-panel) for how the Data table selection behaves.
 
 ::: tip
 Run your request once before writing Post-request tests. Postmate will have the actual response available, so JSON path suggestions in the Test tab are populated from real data — no guessing field names.

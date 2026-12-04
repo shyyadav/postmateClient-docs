@@ -21,7 +21,7 @@ Postmate Client follows the same concept — but keeps everything **local, fast,
 Click the **Env** tab in the Postmate panel. The panel is divided into three sections:
 
 1. **Environments** — your named variable sets (Dev, Staging, Production, etc.)
-2. **Data Tables** — CSV-style test data files that can be attached to environments
+2. **Data Tables** — CSV-style test data files; attach one to an environment as its default, or pick any table in the request panel
 3. **Manage Headers** — a shared JSON file that powers header autocomplete across all requests
 
 <img src="/environments-panel.png" alt="API testing environments panel showing variables and data tables in Postman alternative" width="100%" style="border-radius:8px;border:1px solid rgba(255,255,255,0.08);margin:1rem 0" />
@@ -92,9 +92,9 @@ Hover over any environment in the list and click **`...`** to open its action me
 
 ### Attaching a Data Table to an Environment
 
-At the bottom of the Environment Details panel, a **dropdown** lists all available data tables. Select a data table and click Attach to use it for **data-driven API testing**..
+At the bottom of the Environment Details panel, a **dropdown** lists all available data tables. Select a data table and click Attach to make it this environment's **default data table** for **data-driven API testing**.
 
-Once attached, the data table's columns become available as variables in any request running under this environment, and the **Select Data** dropdown on the request panel will show the table's rows for quick selection.
+Once attached, whenever this environment is active the request panel's **Data table** menu shows **Env default (*table*)**, the table's columns become available as variables, and the **Data row** field lists the table's rows for quick selection. You can still pick a different table in the request panel at any time; changing the environment switches back to its default.
 
 See the full data-driven API testing guide in **Data Tables**
 
@@ -126,7 +126,7 @@ When Postmate resolves <span v-pre >`{{variableName}}`</span>, it checks in this
 
 1. **Runtime variables** — set by `pm.setVariable()` during the current run
 2. **Active environment** — the selected environment's key-value pairs
-3. **Attached data table row** — the selected row from the environment's data table
+3. **Data row** — the selected row from the request panel's active data table (the environment's default, or the table you picked)
 4. **Unresolved** — the literal <span v-pre >`{{variableName}}`</span> is sent as-is
 
 ## Data Tables for API Testing (CSV-Based Data-Driven Testing)
