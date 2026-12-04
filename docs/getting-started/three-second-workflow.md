@@ -25,7 +25,7 @@ In the top-right corner of Postmate Client, open the **Env** dropdown and pick y
 
 ### 2. Select Your Test Data
 
-Below the request panel, open the **Select Data** dropdown. It automatically shows the data table rows attached to your active environment — no manual input needed.
+At the bottom of the request panel, click the **Data row** field. It automatically lists the rows of your active environment's data table — no manual input needed. Need different data? Pick another table in the **Data table** menu next to it.
 Pick a row from your data table to populate request parameters automatically, saving you manual input and reducing errors.
 
 ```
