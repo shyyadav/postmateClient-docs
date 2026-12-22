@@ -50,6 +50,8 @@ Full details in the [settings reference](/reference/settings#use-workspace-as-pr
 
 The CLI does not require the editor extension, and it does not check a license either. If the extension stopped being maintained tomorrow, CI pipelines built on `pmc` would keep running against the same files.
 
+It is also [open source](https://github.com/postmate-client/postmate-cli) under the MIT license, so anyone can read, change or fork it. The core engine it runs on is free to use, but not open source.
+
 ## No telemetry
 
 The extension collects no telemetry. Not usage analytics, not activation pings, not error reports.

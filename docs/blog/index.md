@@ -9,6 +9,9 @@ Tutorials, product updates, and deep dives on fast, local-first API testing.
 
 ## Latest Posts
 
+### [Postmate CLI Goes Open Source: A Free API Testing CLI for CI/CD](/blog/postmate-cli-open-source)
+*December 22, 2026 · 3 min read*
+
 ### [Best Free API Testing Tools in 2027 (Free Plans Compared)](/blog/best-free-api-testing-tools-2027)
 *November 26, 2026 · 11 min read*
 
