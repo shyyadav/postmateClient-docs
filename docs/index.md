@@ -11,7 +11,7 @@ hero:
       text: Install Free →
       link: https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate
     - theme: alt
-      text: Free CLI for CI/CD
+      text: Open Source CLI
       link: /ci-cd/cli-reference
     - theme: alt
       text: Docs
@@ -91,7 +91,7 @@ const compareMode = ref('single')
   <a href="/ci-cd/cli-reference" class="feature-card">
     <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></div>
     <div class="feature-title">CI/CD Ready</div>
-    <div class="feature-details">Run collections from the command line, automate API tests in any pipeline, and generate HTML reports for stakeholders. Free CLI — no paid tier required.</div>
+    <div class="feature-details">Run collections from the command line, automate API tests in any pipeline, and generate HTML reports for stakeholders. Free, open source CLI — no paid tier required.</div>
     <div class="feature-link">CLI reference →</div>
   </a>
 

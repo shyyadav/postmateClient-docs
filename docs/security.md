@@ -174,15 +174,15 @@ The whole thing is off with one setting, committable per workspace:
 
 ## Supply chain
 
-Postmate Client is distributed only through the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate), published as `PostMate-lab.postmate`. There is no separate installer, no post-install script, and no runtime downloaded after install — the extension ships with everything it needs.
+Postmate Client is distributed only through the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate) and [Open VSX](https://open-vsx.org/extension/PostMate-lab/postmate), published as `PostMate-lab.postmate` on both. There is no separate installer, no post-install script, and no runtime downloaded after install — the extension ships with everything it needs.
 
-The `pmc` CLI is published on npm and pinned by version in your pipeline like any other dependency.
+The `pmc` CLI is published on npm and pinned by version in your pipeline like any other dependency. Its source code is [on GitHub](https://github.com/postmate-client/postmate-cli).
 
 ## What we don't claim
 
 Being straight about the limits is more useful than a wall of badges.
 
-- **Postmate Client is not open source.** You cannot read the source to verify our claims. That's why this page leads with a verification method that works without it — behaviour you can observe beats source you'd never actually read.
+- **Postmate Client is not open source.** The `pmc` CLI is, under the MIT license, but the extension and the core engine they both run on are not. You cannot read that source to verify our claims. That's why this page leads with a verification method that works without it — behaviour you can observe beats source you'd never actually read.
 - **There is no third-party security audit.** We haven't paid for one. If your process requires it, tell us — it affects how we prioritise.
 - **No SOC 2, no ISO 27001.** These certify an organisation's operational controls. Postmate stores none of your data and operates no service, so they'd certify very little, but we understand that some procurement processes ask anyway.
 - **Beta features are marked as such.** MCP access is currently beta and its behaviour may change between releases.

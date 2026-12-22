@@ -71,7 +71,7 @@ For testing, you get scriptless assertions, plus JavaScript test scripts using a
 
 You can import collections from Postman, Thunder Client, Bruno and cURL.
 
-**The catch:** it only runs inside VS Code (and Open VSX editors such as Cursor and Windsurf). It is also closed source, so you are trusting the vendor's no-telemetry promise rather than reading the code. You can check it yourself with a proxy such as mitmproxy; our [security page](/security) shows how.
+**The catch:** it only runs inside VS Code (and Open VSX editors such as Cursor and Windsurf). The extension is also closed source (only the `pmc` CLI is [open source](https://github.com/postmate-client/postmate-cli)), so you are trusting the vendor's no-telemetry promise rather than reading the code. You can check it yourself with a proxy such as mitmproxy; our [security page](/security) shows how.
 
 **AI:** a built-in local MCP server lets GitHub Copilot read live responses and run saved requests. It runs on your machine, and secrets are redacted before anything reaches the agent. See [how to generate API tests with AI](/ai/generate-api-tests).
 

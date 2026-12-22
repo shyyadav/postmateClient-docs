@@ -18,7 +18,7 @@ head:
 
 # CI/CD with Postmate Client
 
-The same collections you build and run in VS Code can run in your pipeline. Postmate Client's **`pmc` CLI** runs collections headlessly in GitHub Actions, GitLab CI, Jenkins or any other CI/CD system — **free, with no account, no subscription and no limit on runs**.
+The same collections you build and run in VS Code can run in your pipeline. Postmate Client's **`pmc` CLI** runs collections headlessly in GitHub Actions, GitLab CI, Jenkins or any other CI/CD system — **free and [open source](https://github.com/postmate-client/postmate-cli), with no account, no subscription and no limit on runs**.
 
 Your collections, environments and data tables are plain JSON files in your project, so the pipeline reads them straight from your repository. Nothing has to be synced or uploaded first.
 

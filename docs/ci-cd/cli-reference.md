@@ -8,6 +8,8 @@ Run API collections directly from your terminal using the **Postmate Client CLI*
 
 Part of Postmate Client (a VS Code API client), the CLI is built for local-first API development, automated testing, and CI/CD workflows — with no cloud dependency.
 
+The CLI is **open source** under the MIT license. Read the code or contribute on [GitHub](https://github.com/postmate-client/postmate-cli), and report bugs in [its issues](https://github.com/postmate-client/postmate-cli/issues).
+
 The Postmate Client CLI supports:
 - Environment-based execution
 - Data-driven API testing
