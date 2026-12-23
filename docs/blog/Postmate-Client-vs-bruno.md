@@ -2,6 +2,7 @@
 title: "Postmate Client vs Bruno: An Honest Comparison (2026)"
 description: "Postmate Client vs Bruno — an honest comparison. Both are local-first Postman alternatives, but they differ on telemetry, test data management, response compare, and reporting. Here's how to choose."
 date: 2026-07-02
+lastUpdated: 2026-12-23
 head:
   - - meta
     - property: og:title
@@ -15,6 +16,8 @@ head:
 ---
 
 # Postmate Client vs Bruno: An Honest Comparison
+
+*Last updated: December 23, 2026*
 
 Whenever Postmate Client comes up — LinkedIn, Reddit, anywhere — the first question is always the same: "have you tried Bruno?"
 
@@ -104,7 +107,7 @@ One line, and every future run validates the response contract — in the editor
 | Auto HTML/JSON reports (GUI + CLI, zero config) | ✅ Built-in | ⚠️ CLI only, flag per format |
 | One-click schema generation → validation test | ✅ Built-in | ❌ |
 | Swagger/OpenAPI → data-driven collection | ✅ Beta | — |
-| Free CLI for CI/CD | ✅ | ✅ |
+| Free, open-source CLI for CI/CD | ✅ MIT | ✅ |
 
 ## What Bruno does that Postmate Client doesn't
 
@@ -112,7 +115,7 @@ An honest comparison cuts both ways.
 
 Bruno is open source with a large community, has been battle-tested longer, and its Bru file format has an ecosystem forming around it. It's a mature standalone app with years of polish, and if you want a Postman-shaped application — a dedicated window with that familiar layout — Bruno is exactly that, minus the cloud.
 
-Postmate Client is newer and built by one developer (me). Its CLI is open source, but the extension is closed source. What you trade in community size, you get back in QA workflow depth and never leaving your editor. Whether that trade is worth it depends entirely on how you work.
+Postmate Client is newer, with a smaller but growing community. Its CLI is open source, but the extension is closed source. What you trade in community size, you get back in QA workflow depth and never leaving your editor. Whether that trade is worth it depends entirely on how you work.
 
 ## Postmate Client as a Bruno alternative: who should pick which
 
@@ -142,8 +145,8 @@ Yes — the [migration guide](/import-export/migrate-from-bruno) covers it step 
 
 ### Is Postmate Client open source?
 
-Not the extension. It's free but closed source, built by a solo developer. The `pmc` CLI is [open source](https://github.com/postmate-client/postmate-cli) under the MIT license. Your collections are plain files on your machine, so your data is never locked in: you can read, version-control, and move them anytime.
+Partly. The `pmc` CLI is [open source](https://github.com/postmate-client/postmate-cli) under the MIT license. The VS Code extension is free but closed source. Your collections are plain files on your machine, so your data is never locked in: you can read, version-control, and move them anytime.
 
 ### Does Postmate Client work in CI/CD pipelines?
 
-Yes — the free `pmc` CLI runs collections in any pipeline and produces the same HTML/JSON reports as the editor, since both share one core. [CLI reference →](https://www.postmateclient.com/ci-cd/cli-reference)
+Yes — the free, open-source `pmc` CLI (MIT, [source on GitHub](https://github.com/postmate-client/postmate-cli)) runs your collections in any pipeline and produces the same HTML/JSON reports as the editor, since both share one core. [CLI reference →](https://www.postmateclient.com/ci-cd/cli-reference)

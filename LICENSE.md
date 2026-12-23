@@ -33,3 +33,9 @@ In no event shall the author be liable for any damages, losses, or claims arisin
 7. Termination
 
 Your rights under this license automatically terminate if you fail to comply with any of its terms. Upon termination, you must cease all use of the software and destroy all copies in your possession.
+
+8. Separately Licensed Components
+
+This license applies only to the Postmate Client VS Code extension. The Postmate CLI (`pmc`, published as `@postmate/cli`) is a separate product, and its source code is available under the MIT License at https://github.com/postmate-client/postmate-cli. The `@postmate/core` package is not covered by that MIT License and remains subject to its own license terms.
+
+The software may include third-party open-source components, which remain subject to their own licenses. Nothing in this agreement limits your rights under those licenses.
