@@ -47,7 +47,7 @@ It's a small codebase, about 400 lines of TypeScript, so you can read all of it 
 Not everything is open, and I'd rather say so here than have you find out later.
 
 - **The core engine, `@postmate/core`, is not open source.** The CLI hands your requests to it, and it does the sending, scripting and assertions. It is free to use, including at work.
-- **The VS Code extension is not open source.** It is free too.
+- **The VS Code extension is not open source.** It is free for personal and commercial use.
 
 So reading the CLI doesn't show you everything that happens to a request. For the rest, you can watch the network traffic yourself. The [security page](/security) shows how to do that with mitmproxy.
 

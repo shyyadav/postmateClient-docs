@@ -24,7 +24,7 @@ For file paths, settings and day-to-day specifics, see the [Security Overview](/
 | Secrets in VS Code SecretStorage | No |
 | Client certificates and private keys | Used for the TLS handshake with your API only |
 | Usage analytics, crash reports, telemetry | None collected |
-| Licence or activation checks | None — there is no licence |
+| Licence or activation checks | None — no licence key, no activation, no licence server |
 | Your response data, when you use an AI agent | Yes — to your agent's provider. [Details below](#ai-agents-and-mcp) |
 
 The extension makes no outbound connection of its own. Requests go where you point them, and the [MCP server](/ai/mcp) listens on `127.0.0.1` without ever initiating a connection.
@@ -171,6 +171,10 @@ The whole thing is off with one setting, committable per workspace:
 ```
 
 → [Full MCP reference, including the complete redaction list](/ai/mcp)
+
+## Licence and cost
+
+Postmate Client is free for personal and commercial use, including inside a company. There is no paid tier, no per-seat fee, and no licence key to buy or renew. The full licence terms ship with the extension as `LICENSE.md`.
 
 ## Supply chain
 
