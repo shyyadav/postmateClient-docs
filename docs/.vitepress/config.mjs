@@ -117,7 +117,7 @@ export default defineConfig({
       {
         text: 'Links',
         items: [
-          { text: 'Install Free ↗', link: 'https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate' },
+          { text: 'Install Free ↗', link: 'https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate&utm_source=postmateclient.com&utm_medium=website&utm_campaign=install_click&utm_content=nav_menu' },
           { text: 'Video Tutorials ↗', link: 'https://www.youtube.com/channel/UCNDd2dOwC80m_2VdGPmwKDQ' },
           { text: 'CLI on GitHub ↗', link: 'https://github.com/postmate-client/postmate-cli' },
           { text: 'Report an Issue ↗', link: 'https://github.com/shyyadav/postmateClient-docs/issues' },

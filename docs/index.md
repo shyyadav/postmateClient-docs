@@ -9,7 +9,7 @@ hero:
   actions:
     - theme: brand
       text: Install Free →
-      link: https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate
+      link: https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate&utm_source=postmateclient.com&utm_medium=website&utm_campaign=install_click&utm_content=home_hero
     - theme: alt
       text: Open Source CLI
       link: /ci-cd/cli-reference

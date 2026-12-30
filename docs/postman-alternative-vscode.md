@@ -137,7 +137,7 @@ const runnerMode = ref('setup')
 A free, privacy-first REST, GraphQL, and WebSocket API client built natively into Visual Studio Code. No login. No cloud sync. No telemetry. No paid tiers.
 
 <div class="hero-actions">
-  <a class="VPButton brand" href="https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate" target="_blank" rel="noopener">
+  <a class="VPButton brand" href="https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate&utm_source=postmateclient.com&utm_medium=website&utm_campaign=install_click&utm_content=postman_alternative_hero" target="_blank" rel="noopener">
     Install Free →
   </a>
   <a class="VPButton alt" href="/getting-started/quick-start">
@@ -459,7 +459,7 @@ Postmate Client is local-first by design, so there's no built-in cloud workspace
 Install the extension and send your first request in under a minute.
 
 <div class="hero-actions">
-  <a class="VPButton brand" href="https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate" target="_blank" rel="noopener">
+  <a class="VPButton brand" href="https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate&utm_source=postmateclient.com&utm_medium=website&utm_campaign=install_click&utm_content=postman_alternative_bottom" target="_blank" rel="noopener">
     Install Free →
   </a>
   <a class="VPButton alt" href="/getting-started/introduction">
