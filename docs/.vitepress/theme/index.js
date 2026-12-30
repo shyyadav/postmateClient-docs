@@ -48,8 +48,20 @@ export default {
       )
     }
 
+    // Count clicks on the Install Free links as a GA4 event. The UTM alone can't do that: the link
+    // leaves the site, so its parameters reach the Marketplace, not our own Analytics.
+    const trackInstallClick = (event) => {
+      const link = event.target.closest?.('a[href*="utm_campaign=install_click"]')
+      if (!link || !window.gtag) return
+      window.gtag('event', 'install_click', {
+        link_location: new URL(link.href).searchParams.get('utm_content'),
+        page_path: window.location.pathname
+      })
+    }
+
     onMounted(() => {
       initZoom()
+      document.addEventListener('click', trackInstallClick)
     })
 
     watch(() => route.path, (path) => {
