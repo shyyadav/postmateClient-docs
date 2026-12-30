@@ -34,7 +34,7 @@ Manually creating API requests from Swagger files can be slow and error-prone. *
 
 Postmate Client (PMC) is a lightweight Postman alternative for VS Code.
 
-You can generate a fully structured, **parameterized API collection right inside your editor in seconds** — no manual request creation or copy-pasting URLs. Just point PMC at your spec and click generate.
+You can generate a fully structured, **parameterized API collection right inside your editor in seconds** — no manual request creation or copy-pasting URLs. Just point PMC at your spec, check the data table it prepares, and create the collection.
 
 This guide walks you through the complete process, step by step.
 
@@ -42,56 +42,53 @@ You can also [migrate from Postman collections](/import-export/migrate-from-post
 
 ## What Is "Import from Swagger" in Postmate Client?
 
-**Import from Swagger** is a built-in feature in Postmate Client that reads a Swagger 2.0 or OpenAPI 3.x specification (JSON or YAML) and automatically creates:
+**Import from Swagger** is a built-in feature in Postmate Client that reads a Swagger 2.0 or OpenAPI 3.x specification in JSON format and creates:
 
 - A **named collection** of API requests organized by resource/tag
-- **Parameterized endpoints** using environment variables
-- An **auto-populated data table** with all extracted variables
+- **Parameterized endpoints**, with path and query parameters as variables
+- A **data table** with a column for each of those parameters, which you review and edit before it is created
 
 This saves developers hours of manual collection setup and is especially useful when onboarding to a new API, generating a full test suite, or keeping your collection in sync with an evolving spec.
 
 ## Prerequisites
 
 - [Postmate Client](https://marketplace.visualstudio.com/items?itemName=PostMate-lab.postmate) extension installed in VS Code
-- A valid Swagger 2.0 or OpenAPI 3.x spec URL (or local file)
+- A valid Swagger 2.0 or OpenAPI 3.x spec in JSON format, as a URL or a local file
 
-## Step 1: Open the "From Swagger..." Option in Postmate Client
+## Step 1: Open Import Swagger in Postmate Client
 
-In the **Postmate Client sidebar**, locate the **New Request** button at the top. Click the **dropdown arrow (▾)** on the right side of the button to expand the options menu.
+In the **Postmate Client sidebar**, open the **Collections** tab. Click the **☰** menu next to the search box and select **Import Swagger**.
 
-Select **"From Swagger..."** from the list.
-
-![Import Swagger OpenAPI into Postmate Client VS Code extension](/swagger-import-menu.png)
-*The New Request dropdown in Postmate Client's sidebar — select "From Swagger..." to begin.*
-
-> **Other options in this menu:**
-> - From cURL...
-> - **From Swagger...** ← this one
-> - From Postman OR postmate...
+![Postmate Client sidebar in VS Code with the ☰ menu open and Import Swagger highlighted](/swagger-import-menu.png)
+*Open the ☰ menu in the Collections tab and select Import Swagger.*
 
 ## 🎥 Video Walkthrough
 
 Watch how to import a Swagger / OpenAPI spec into Postmate Client.
 
+> The video was recorded with an earlier version. The menu has moved since then, and the data table review in Step 5 is new.
+
 <YouTubeEmbed id="I7Grx8RIWzw" title="How to import Swagger into Postmate Client" />
 
 ## Step 2: Configure the Import from Swagger Form
 
-The **Import From Swagger** panel opens. Fill in these four fields:
+The **Import From Swagger** panel opens. Fill in these fields:
 
-![Postmate Client Import From Swagger form with Swagger Source URL, Collection Name, Base URL, and Parameterize Requests fields](/swagger-import-select.png)
+![Postmate Client Import From Swagger form with Swagger Source, Collection Name, Base Url, Parameterize Requests and Data Table Name fields](/swagger-import-select.png)
 *The Import From Swagger form in Postmate Client.*
 
 ### Swagger Source URL
 
-Enter the URL to your OpenAPI or Swagger spec, or click **Browse** to select a local `.json` or `.yaml` file.
+Enter the URL to your OpenAPI or Swagger spec, or click **Browse** to select a local `.json` file.
 
 **Example:**
 ```
 https://petstore3.swagger.io/api/v3/openapi.json
 ```
 
-> Works with any publicly accessible OpenAPI 3.x or Swagger 2.0 spec URL.
+> The spec must be JSON. If yours is YAML, convert it to JSON first.
+
+The spec is fetched with the same proxy and client certificate settings as your requests.
 
 ### Collection Name
 
@@ -104,27 +101,35 @@ My Pet Store
 
 ### Base URL
 
-Enter a variable name for the base URL (e.g., <span v-pre>`{{baseUrl}}`</span>), or leave this field blank. Postmate Client will **automatically detect the server URL** from the spec and insert it for you.
+Enter a variable for the base URL, for example <span v-pre>`{{baseUrl}}`</span>, or leave the field blank to use the server URL from the spec.
 
 **Example:**
 ```
 {{baseUrl}}
 ```
 
+If you use a variable, add it to your [environment](/core-concepts/environments) before you send a request. For the Petstore example above, set `baseUrl` to `https://petstore3.swagger.io/api/v3`.
+
+> **When to fill this in:** some OpenAPI 3.x specs only contain a relative server URL, such as `/api/v3` in the Petstore example. Postmate Client can't tell the host from that, so enter a base URL yourself.
+
 ### Parameterize Requests
 
 This checkbox controls how path and query parameters are handled:
 
-| Setting | Behavior | Best For |
+| Setting | Path and query parameters | Data table |
 |---|---|---|
-| ✅ **Checked** | Creates **one request per endpoint** with parameters as variables | Reusable collections, team workflows |
-| ☐ **Unchecked** | Creates **multiple requests per endpoint** with hardcoded parameter values | Quick one-off testing |
+| ✅ **Checked** | Become variables, for example <span v-pre>`/pet/{{petId}}`</span> | Created, after you review it |
+| ☐ **Unchecked** | Query parameters get the default or first allowed value from the spec. Path parameters stay as `{petId}` for you to fill in | Not created |
 
-> **Recommended:** Keep this checked. Parameterized collections are cleaner, more maintainable, and easier to share across environments.
+> **Recommended:** Keep this checked. You can then run the same request with different values from the data table.
+
+### Data Table Name
+
+This field is visible while **Parameterize Requests** is checked. Enter a name for the data table, or leave it empty: when you click **Fetch**, Postmate Client fills in a name based on the collection, such as `My Pet Store-data`. You can still change it.
 
 ## Step 3: Fetch the Spec and Select Requests to Import
 
-Click the **Fetch** button.
+Click the **Fetch** button. It shows "Fetching..." until the spec has loaded.
 
 Postmate Client will parse your Swagger/OpenAPI spec and display a **"Select Requests to Import"** panel on the right, listing every discovered API endpoint.
 
@@ -149,24 +154,57 @@ Use the controls at the top of the list:
 
 > **Tip:** Select all to generate a complete API test suite in one click, or cherry-pick only the endpoints relevant to your current feature or sprint.
 
-## Step 4: Generate the Collection
+The data table only gets columns for parameters that your selected requests use.
 
-Click **Generate Collection**.
+## Step 4: Click Generate Collection
 
-Postmate Client will create a **fully structured, parameterized API collection** in your sidebar — organized into folders that mirror the tag groups in your spec.
+Click **Generate Collection**. What happens next depends on your import:
+
+- **A collection with this name already exists:** Postmate Client asks whether to replace it. Cancel to keep it and choose another name.
+- **Parameterize Requests is checked:** the **Review Data Table** window opens (Step 5). Nothing has been saved yet.
+- **Parameterize Requests is unchecked, or the selected requests have no parameters:** the collection is created right away, without a data table.
+
+## Step 5: Review the Data Table
+
+The **Review Data Table** window shows exactly what will be created. Default values, examples and allowed values from the spec are already filled in. For example, the `status` column gets one row each for `available`, `pending` and `sold`.
+
+![Review Data Table window in Postmate Client with an editable grid of Petstore parameters such as status, petId and orderId](/swagger-import-review.png)
+*Edit the data table like a spreadsheet before it is created.*
+
+| To | Do this |
+|---|---|
+| Change a value or a column name | Click the cell and type |
+| Add a row | Type in the empty last row |
+| Add a column | Click **+** at the end of the header row |
+| Remove a row or column | Hover over the row or column header and click **✕** |
+| Move between rows | Press **Enter**, **↑** or **↓** |
+| See more of a large table | Drag an edge or corner of the window. Drag the title to move it |
+
+Empty rows are not saved. If you rename a column, use the new name in your requests too, because a request finds its value by the column name.
+
+Click **Create** to save the collection and the data table. If a data table with the same name exists, you are asked before it is replaced. **Cancel** closes the window without saving anything.
+
+The collection appears in your sidebar, organized into folders that follow the tags in your spec.
 
 ![Postmate Client showing the generated My Pet Store collection with pet, store, and user folders and all requests](/swagger-import-generated.png)
-*The generated collection — organized, parameterized, and ready to use.*
+*The generated collection, with one folder per tag.*
+
+## Step 6: Send a Request with the Data Table
+
+1. Open a request, for example `findPetsByStatus`.
+2. In **Data table**, at the bottom of the request panel, select the new table (`My Pet Store-data`).
+3. In **Data row**, pick a row.
+4. Click **Send**.
+
+To run several rows at once, open the collection's **•••** menu, click **Run Collection**, and select the table under **Data**.
 
 ## The Result: A Fully Parameterized API Collection
 
 After generating, you'll have:
 
 ✅ **A well-structured collection** organized by resource (e.g., `pet`, `store`, `user`)  
-✅ **Fully parameterized requests** — no hardcoded base URLs or IDs  
-✅ **An auto-generated data table** with all variables pre-populated
-
-You can immediately update the data table with your real values — base URL, auth tokens, test IDs — and your entire project is ready to run.
+✅ **Parameterized requests**, with variables instead of fixed IDs and query values  
+✅ **A data table** you have checked, with the values your requests need
 
 Unlike Postman, Postmate Client (PMC) generates parameterized collections directly from Swagger without requiring cloud sync or external accounts.
 
@@ -202,13 +240,14 @@ My Pet Store/
 
 | Step | What to Do |
 |---|---|
-| 1 | Click **New Request ▾** → **From Swagger...** |
-| 2 | Paste your Swagger/OpenAPI spec URL (or Browse for a local file) |
-| 3 | Set a Collection Name and Base URL variable |
-| 4 | Enable **Parameterize Requests** (recommended) |
+| 1 | Open the **☰** menu in the Collections tab → **Import Swagger** |
+| 2 | Paste your Swagger/OpenAPI spec URL (or Browse for a local JSON file) |
+| 3 | Set a Collection Name and, if needed, a Base URL |
+| 4 | Keep **Parameterize Requests** checked (recommended) and, if you like, set a Data Table Name |
 | 5 | Click **Fetch** to load all endpoints |
 | 6 | Select the requests you want to import |
 | 7 | Click **Generate Collection** |
+| 8 | Review the data table and click **Create** |
 
 ## Common use cases:
 - Onboarding to a new API quickly
@@ -219,11 +258,19 @@ My Pet Store/
 
 ### What file formats does Postmate Client support for Swagger import?
 
-Postmate Client supports both **JSON and YAML** formats for OpenAPI 3.x and Swagger 2.0 specs. You can provide a remote URL or browse to a local file on your machine.
+Postmate Client imports OpenAPI 3.x and Swagger 2.0 specs in **JSON** format, from a URL or a local file. Convert a YAML spec to JSON before you import it.
 
 ### What is the difference between Parameterize Requests checked vs unchecked?
 
-When **checked**, PMC creates one request per endpoint where path and query parameters are replaced with named variables (e.g., <span v-pre>`{{petId}}`</span>). When **unchecked**, it generates separate requests for the same endpoint with hardcoded values. Parameterized requests are generally preferred for reusable, team-friendly collections.
+Both create one request per endpoint. When **checked**, path and query parameters become variables (e.g., <span v-pre>`{{petId}}`</span>), and their values go into a data table. When **unchecked**, query parameters get a fixed value from the spec, path parameters stay as `{petId}`, and no data table is created.
+
+### Can I change the data table before it is created?
+
+Yes. After you click **Generate Collection**, the **Review Data Table** window lets you edit values, rename columns, and add or remove rows and columns. Nothing is saved until you click **Create**.
+
+### What happens if the collection or data table already exists?
+
+Postmate Client asks before it replaces either one. Replacing a collection replaces all its requests, including tests and scripts you added to them. The collection's documentation is kept.
 
 ### Can I import only some endpoints from a Swagger spec?
 
@@ -231,7 +278,7 @@ Yes. After clicking Fetch, you can use the individual checkboxes in the "Select 
 
 ### Does Postmate Client automatically detect the base URL from the spec?
 
-Yes. If you leave the Base URL field blank, Postmate Client reads the `servers` array (OpenAPI 3.x) or `host`/`basePath` fields (Swagger 2.0) from the spec and inserts the URL automatically.
+Yes, if the spec contains a full server URL. With the Base URL field blank, Postmate Client uses the first entry in `servers` (OpenAPI 3.x) or `host` and `basePath` (Swagger 2.0). If `servers` only has a relative URL such as `/api/v3`, enter the base URL yourself.
 
 ### Is Postmate Client the same as Postman?
 
